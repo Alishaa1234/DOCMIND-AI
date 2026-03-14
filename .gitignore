@@ -29,5 +29,8 @@ Thumbs.db
 # Pinecone / chroma local data
 chroma_data/
 
+venv/
+ai-service/venv/
+
 .env
 .node_modules
