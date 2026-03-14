@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-surface-border;
+  }
+
+  body {
+    @apply bg-surface text-text-primary font-sans antialiased;
+    background-image: radial-gradient(
+        ellipse at 20% 50%,
+        rgba(99, 102, 241, 0.04) 0%,
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse at 80% 20%,
+        rgba(45, 212, 191, 0.03) 0%,
+        transparent 50%
+      );
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-surface;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-text-muted;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-surface-secondary border border-surface-border rounded-xl backdrop-blur-sm;
+  }
+
+  .btn-primary {
+    @apply bg-brand hover:bg-brand-dark text-white font-medium px-4 py-2 rounded-lg 
+           transition-all duration-200 hover:shadow-lg hover:shadow-brand/20 
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent hover:bg-surface-tertiary text-text-secondary hover:text-text-primary
+           font-medium px-4 py-2 rounded-lg transition-all duration-200;
+  }
+
+  .input-field {
+    @apply bg-surface-tertiary border border-surface-border rounded-lg px-4 py-2.5
+           text-text-primary placeholder:text-text-muted
+           focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/30
+           transition-all duration-200 w-full;
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.04) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+
+  .typing-cursor::after {
+    content: "▋";
+    @apply text-brand animate-pulse;
+  }
+}
+
+/* Markdown content styles */
+.prose-dark {
+  @apply text-text-primary;
+}
+
+.prose-dark h1,
+.prose-dark h2,
+.prose-dark h3 {
+  @apply text-text-primary font-display font-semibold mt-4 mb-2;
+}
+
+.prose-dark p {
+  @apply text-text-secondary leading-relaxed mb-3;
+}
+
+.prose-dark code {
+  @apply bg-surface-tertiary text-accent-teal font-mono text-sm px-1.5 py-0.5 rounded;
+}
+
+.prose-dark pre {
+  @apply bg-surface-tertiary border border-surface-border rounded-lg p-4 overflow-x-auto my-3;
+}
+
+.prose-dark pre code {
+  @apply bg-transparent p-0;
+}
+
+.prose-dark ul,
+.prose-dark ol {
+  @apply pl-5 mb-3 space-y-1;
+}
+
+.prose-dark li {
+  @apply text-text-secondary;
+}
+
+.prose-dark strong {
+  @apply text-text-primary font-semibold;
+}
+
+.prose-dark blockquote {
+  @apply border-l-2 border-brand pl-4 italic text-text-muted my-3;
+}
+
+.prose-dark a {
+  @apply text-brand-light hover:underline;
+}

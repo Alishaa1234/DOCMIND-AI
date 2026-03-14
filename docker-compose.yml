@@ -1,0 +1,60 @@
+version: "3.9"
+
+services:
+  # ── MongoDB ────────────────────────────────────────────
+  mongo:
+    image: mongo:7
+    container_name: docmind_mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: research_assistant
+
+  # ── ChromaDB (optional vector DB) ─────────────────────
+  chroma:
+    image: chromadb/chroma:latest
+    container_name: docmind_chroma
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+
+  # ── Backend API ────────────────────────────────────────
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: docmind_server
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongo
+    env_file:
+      - ./server/.env
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/research_assistant
+      CHROMA_URL: http://chroma:8000
+    volumes:
+      - uploads_data:/app/uploads
+
+  # ── Frontend ───────────────────────────────────────────
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: docmind_client
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - server
+
+volumes:
+  mongo_data:
+  chroma_data:
+  uploads_data:

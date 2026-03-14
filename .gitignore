@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Environment files
+.env
+server/.env
+client/.env
+
+# Build outputs
+client/dist/
+client/build/
+
+# Uploads
+server/uploads/
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Pinecone / chroma local data
+chroma_data/
+
+.env
+.node_modules

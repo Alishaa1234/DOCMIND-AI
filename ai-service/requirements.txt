@@ -1,0 +1,25 @@
+# Web framework
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+
+# LangChain - Python (much more powerful than JS version)
+langchain==0.2.6
+langchain-community==0.2.6
+langchain-groq==0.1.6
+langchain-huggingface==0.0.3
+
+# Vector DB
+chromadb==0.5.3
+
+# Document parsing
+pypdf==4.2.0
+python-docx==1.1.2
+
+# Embeddings (local, no API key needed - bonus!)
+sentence-transformers==3.0.1
+
+# Utilities
+python-dotenv==1.0.1
+pydantic==2.7.4
+httpx==0.27.0
+python-multipart==0.0.9
